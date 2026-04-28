@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "techzie-ideas"
+version = "0.1.0"
+description = "YouTube idea generator for @techziechannel"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "click>=8.1.0",
+    "questionary>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+techzie-ideas = "techzie.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["techzie"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
